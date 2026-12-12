@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Giới thiệu game Cờ Tướng và cách liên hệ hỗ trợ.">
+  <meta name="theme-color" content="#f8f1e5">
+  <title>Cờ Tướng</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      border-top: .4rem solid #8e3025;
+      background: #f8f1e5;
+      color: #30241e;
+      font: 1rem/1.65 system-ui, sans-serif;
+    }
+
+    .wrap {
+      width: min(68rem, calc(100% - 2rem));
+      margin-inline: auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 1.25rem;
+      border-bottom: 1px solid #decebb;
+    }
+
+    .brand { font: 700 1.3rem Georgia, serif; }
+    a { color: #8e3025; }
+    a:focus-visible { outline: 2px solid #6d2119; outline-offset: 4px; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: clamp(2rem, 6vw, 5rem);
+      padding-block: clamp(2.5rem, 8vw, 6rem);
+    }
+
+    h1, h2 { font-family: Georgia, serif; }
+    h1 { margin: 0 0 1rem; font-size: clamp(3rem, 9vw, 6rem); line-height: 1.04; }
+    h2 { margin: 0 0 .75rem; font-size: clamp(1.65rem, 4vw, 2.25rem); line-height: 1.2; }
+    p { margin: 0; }
+    .intro { max-width: 34rem; font-size: clamp(1rem, 2vw, 1.2rem); }
+
+    .board {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: repeat(5, 1fr);
+      align-items: center;
+      justify-items: center;
+      aspect-ratio: 1;
+      isolation: isolate;
+      border: .3rem double #91502d;
+      border-radius: 1.2rem;
+      background: #e7b981;
+      box-shadow: 0 .85rem 2.5rem #6d32192b;
+      overflow: hidden;
+    }
+
+    .board::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 10%;
+      border: 1px solid #925d3e;
+      background-image:
+        linear-gradient(to right, transparent calc(100% - 1px), #925d3e 0),
+        linear-gradient(to bottom, transparent calc(100% - 1px), #925d3e 0);
+      background-size: 25% 25%;
+    }
+
+    .piece {
+      display: grid;
+      place-items: center;
+      width: 86%;
+      aspect-ratio: 1;
+      border: .26rem double currentColor;
+      border-radius: 50%;
+      background: #fff0cb;
+      color: #8e3025;
+      box-shadow: 0 .25rem .4rem #6d321955;
+      font: 700 clamp(1.25rem, 5vw, 3.2rem)/1 "Songti SC", "Noto Serif CJK SC", serif;
+    }
+
+    .general { grid-area: 4 / 3; }
+    .horse { grid-area: 2 / 2; color: #30241e; }
+    .cannon { grid-area: 3 / 4; }
+
+    .guide {
+      padding: clamp(1.25rem, 5vw, 2.75rem);
+      border: 1px solid #decebb;
+      border-radius: 1rem;
+      background: #fffaf2;
+    }
+
+    .guide p { max-width: 58ch; }
+
+    footer {
+      margin-top: 2rem;
+      padding-block: 1.25rem 2rem;
+      border-top: 1px solid #decebb;
+    }
+
+    @media (max-width: 43rem) {
+      .hero { grid-template-columns: 1fr; }
+      .board { width: min(100%, 24rem); }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <span class="brand">Cờ Tướng</span>
+    <a href="./support/">Hỗ trợ</a>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <h1 id="title">Cờ Tướng</h1>
+        <p class="intro">Bày thế với Xe, Pháo, Mã, giữ an toàn cho Tướng và tìm đường chiếu bí đối phương trong trò chơi cờ tướng cổ điển.</p>
+      </div>
+      <div class="board" aria-hidden="true">
+        <span class="piece horse">馬</span>
+        <span class="piece cannon">炮</span>
+        <span class="piece general">帥</span>
+      </div>
+    </section>
+
+    <section class="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">Làm quen với các quân cờ</h2>
+      <p>Xe đi ngang hoặc dọc theo đường trống. Mã đi theo hình chữ L và có thể bị cản chân. Pháo đi như Xe, nhưng khi bắt quân, Pháo phải nhảy qua đúng một quân nằm giữa.</p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Cần trợ giúp hoặc muốn góp ý? <a href="./support/">Liên hệ hỗ trợ</a>.</p>
+    <a href="./privacy-policy/">Chính sách quyền riêng tư</a>
+  </footer>
+</body>
+</html>
